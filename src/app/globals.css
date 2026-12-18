@@ -1,1 +1,37 @@
-@import "tailwindcss";
+@import "tailwindcss/preflight.css";
+
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-wght.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-latin-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-latin-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/ibm-plex-mono-latin-400.woff2) format("woff2");font-display:swap}
+
+:root {
+  --paper: #f7f7f2;
+  --ink: #181818;
+  --yellow: #f5c518;
+  --muted: #50504d;
+  --line: #cecec7;
+  --display: "DM Sans", Inter, sans-serif;
+  --mono: "IBM Plex Mono", monospace;
+  --bar: 70px;
+  --gap: clamp(1rem, 1.8vw, 2rem);
+}
+html { scroll-padding-top: var(--bar); scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font: 1rem/1.6 Inter, sans-serif; letter-spacing: -.02em; }
+body:has(dialog[open]) { overflow: hidden; }
+button, select { cursor: pointer; }
+button:disabled { cursor: default; }
+address { font-style: normal; }
+img { object-fit: cover; }
+::selection { background: var(--ink); color: var(--yellow); }
+:focus-visible { outline: 3px solid #1b6fcc; outline-offset: 3px; }
+@media (min-width: 900px) {
+  :root { --bar: clamp(78px, 6.1vw, 96px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
